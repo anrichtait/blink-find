@@ -1,0 +1,15 @@
+[package]
+name = "blink"
+version = "0.1.0"
+edition = "2024"
+description = "Fast af cli file and string search tool"
+license = "MIT"
+repository = "https://github.com/anrichtait/blink"
+categories = ["command-line-utilities"]
+keywords = ["cli", "blink", "utility"]
+
+[dependencies]
+clap = { version = "4.5.47", features = ["derive"] }
+dirs = "6.0.0"
+serde = { version = "1.0.219", features = ["derive"] }
+toml = "0.9.5"
