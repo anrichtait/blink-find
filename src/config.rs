@@ -1,6 +1,5 @@
 use serde::Deserialize;
 
-
 #[derive(Deserialize, Debug)]
 pub struct Config {
     pub fav_dirs: Vec<String>,
@@ -14,12 +13,9 @@ pub struct Config {
 pub fn load_config() -> Result<Config, String> {
     let config_path = dirs::config_dir().ok_or("Failed to get config directory")?;
     let config_path = config_path.join("blink").join("config.toml");
-    println!("Config path: {:?}", config_path);
-    println!("Config file exists: {}", config_path.exists());
 
     let config = std::fs::read_to_string(&config_path)
-        .map_err(|e| format!("Failed to read config file: {}", e))?;
-    println!("Config content: {}", config);
+        .map_err(|e| format!("Failed to read config file at {}: {}", config_path.display(), e))?;
 
     toml::from_str(&config).map_err(|e| format!("Failed to parse config file: {}", e))
 }
@@ -29,4 +25,17 @@ pub fn load_config_from_path(path: &std::path::Path) -> Result<Config, String> {
         .map_err(|e| format!("Failed to read config file: {}", e))?;
 
     toml::from_str(&config).map_err(|e| format!("Failed to parse config file: {}", e))
+}
+
+impl Config {
+    /// Get the default project markers if none are configured
+    pub fn get_project_markers(&self) -> Vec<String> {
+        self.project_markers.clone().unwrap_or_else(|| vec![
+            ".git".to_string(),
+            "Cargo.toml".to_string(),
+            "package.json".to_string(),
+            "pyproject.toml".to_string(),
+            "Makefile".to_string(),
+        ])
+    }
 }

@@ -45,16 +45,13 @@ fn main() {
             commands::global_find::run(&config)
         }
         Some(Commands::GS) => {
-            eprintln!("Global Search (gs) - Not yet implemented");
-            Ok(())
+            commands::global_search::run(&config, None)
         }
         Some(Commands::PF) => {
-            eprintln!("Project Find (pf) - Not yet implemented");
-            Ok(())
+            commands::project_find::run(&config)
         }
         Some(Commands::PS) => {
-            eprintln!("Project Search (ps) - Not yet implemented");
-            Ok(())
+            commands::project_search::run(&config, None)
         }
         Some(Commands::MS) => {
             eprintln!("Media Search (ms) - Not yet implemented");
